@@ -21,3 +21,10 @@ class TreeNode:
             node = node.choices[int(answer) - 1][1]
             print("\n" + node.story_piece)
         return node
+
+    def paths(self, chosen=()):
+        """Yield (choices, ending) for every way through the story."""
+        if not self.choices:
+            yield list(chosen), self.story_piece
+        for label, node in self.choices:
+            yield from node.paths((*chosen, label))
