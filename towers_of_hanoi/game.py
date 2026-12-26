@@ -1,4 +1,10 @@
-"""Towers of Hanoi in the terminal, with three stacks as the rods."""
+"""Towers of Hanoi in the terminal, with three stacks as the rods.
+
+python -m towers_of_hanoi.game
+python -m towers_of_hanoi.game --solve 3
+"""
+
+import argparse
 
 from towers_of_hanoi.stack import Stack
 
@@ -66,4 +72,12 @@ def play():
 
 
 if __name__ == "__main__":
-    play()
+    parser = argparse.ArgumentParser(description="Towers of Hanoi")
+    parser.add_argument("--solve", type=int, choices=range(1, 11), metavar="DISKS",
+                        help="print the shortest solution for 1 to 10 disks")
+    disks = parser.parse_args().solve
+    if disks:
+        for number, (source, target) in enumerate(solve(disks), start=1):
+            print("{0}. {1} -> {2}".format(number, source, target))
+    else:
+        play()
