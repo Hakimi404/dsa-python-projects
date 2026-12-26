@@ -18,3 +18,12 @@ class BlossomTest(unittest.TestCase):
         table.assign("ba", 2)
         table.assign("ab", 3)
         self.assertEqual((table.retrieve("ab"), table.retrieve("ba")), (3, 2))
+
+    def test_grows_and_keeps_all_items(self):
+        table = HashMap(2)
+        for number in range(100):
+            table.assign(str(number), number)
+        table.assign("5", 5)
+        self.assertEqual(len(table), 100)
+        self.assertGreaterEqual(table.array_size, 100)
+        self.assertEqual([table.retrieve(str(n)) for n in range(100)], list(range(100)))

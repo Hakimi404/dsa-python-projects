@@ -2,10 +2,14 @@ from blossom.linked_list import LinkedList
 
 
 class HashMap:
-    """A hash map that handles collisions with separate chaining."""
+    """A hash map that handles collisions with separate chaining.
+
+    The array doubles when it holds more items than slots, so chains stay short.
+    """
 
     def __init__(self, size):
         self.array_size = size
+        self.count = 0
         self.array = [LinkedList() for _ in range(size)]
 
     def hash(self, key):
@@ -24,6 +28,19 @@ class HashMap:
                 item[1] = value
                 return
         chain.insert([key, value])
+        self.count += 1
+        if self.count > self.array_size:
+            self._grow()
+
+    def _grow(self):
+        items = [item for chain in self.array for item in chain]
+        self.array_size *= 2
+        self.array = [LinkedList() for _ in range(self.array_size)]
+        for item in items:
+            self._chain(item[0]).insert(item)
+
+    def __len__(self):
+        return self.count
 
     def retrieve(self, key):
         for item in self._chain(key):
