@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from towers_of_hanoi.game import move, play
+from towers_of_hanoi.game import move, optimal_moves, play, solve
 from towers_of_hanoi.stack import Stack
 
 
@@ -19,3 +19,14 @@ class HanoiTest(unittest.TestCase):
         with patch("builtins.input", side_effect=answers), patch("builtins.print") as out:
             play()
         self.assertIn("Done in 7 moves. The optimum is 7.", out.call_args[0][0])
+
+    def test_solver_is_legal_and_optimal(self):
+        for num_disks in range(1, 8):
+            rods = {name: Stack(name) for name in "LMR"}
+            for disk in range(num_disks, 0, -1):
+                rods["L"].push(disk)
+            steps = solve(num_disks)
+            for source, target in steps:
+                self.assertTrue(move(rods[source], rods[target]))
+            self.assertEqual(len(rods["R"]), num_disks)
+            self.assertEqual(len(steps), optimal_moves(num_disks))

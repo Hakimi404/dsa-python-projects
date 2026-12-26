@@ -17,6 +17,15 @@ def move(from_stack, to_stack):
     return True
 
 
+def solve(num_disks, source="L", target="R", spare="M"):
+    """Return the shortest solution as a list of (from, to) moves."""
+    if num_disks == 0:
+        return []
+    return (solve(num_disks - 1, source, spare, target)
+            + [(source, target)]
+            + solve(num_disks - 1, spare, target, source))
+
+
 def ask_disks():
     while True:
         answer = input("How many disks do you want to play with? (3 or more) ")
