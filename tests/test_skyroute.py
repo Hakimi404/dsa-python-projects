@@ -1,6 +1,6 @@
 import unittest
 
-from skyroute.app import get_route
+from skyroute.app import describe, get_route
 
 
 class SkyRouteTest(unittest.TestCase):
@@ -16,3 +16,8 @@ class SkyRouteTest(unittest.TestCase):
         self.assertIsNone(get_route("Canada Place", "Science World", closed))
         self.assertIsNone(get_route("Canada Place", "Kitsilano Beach", closed))
         self.assertIsNotNone(get_route("Canada Place", "Robson Square", closed))
+
+    def test_describe(self):
+        self.assertIn("no ride needed", describe(["Burrard"]))
+        self.assertTrue(describe(["Burrard", "Granville"]).startswith("1 stop:"))
+        self.assertTrue(describe(["Waterfront", "Burrard", "Granville"]).startswith("2 stops:"))

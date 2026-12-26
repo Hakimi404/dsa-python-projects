@@ -32,6 +32,13 @@ def get_route(start_point, end_point, closed=()):
     return min(routes, key=len) if routes else None
 
 
+def describe(route):
+    stops = len(route) - 1
+    if stops == 0:
+        return "Both are next to {0}, no ride needed.".format(route[0])
+    return "{0} {1}:\n  {2}".format(stops, "stop" if stops == 1 else "stops", "\n  ".join(route))
+
+
 def ask_landmark(question):
     while True:
         letter = input(question).lower()
@@ -55,7 +62,7 @@ def main():
         end = ask_landmark("Where are you headed? ")
         route = get_route(start, end, closed)
         if route:
-            print("\n{0} to {1}:\n  {2}\n".format(start, end, "\n  ".join(route)))
+            print("\n{0} to {1}: {2}\n".format(start, end, describe(route)))
         else:
             print("\nThere is currently no route between {0} and {1}.\n".format(start, end))
         if input("Another route? y/n ").lower() != "y":
