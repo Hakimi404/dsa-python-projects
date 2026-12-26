@@ -2,7 +2,7 @@ import unittest
 
 from sorted_tale.shop import (by_author_ascending, by_title_ascending, by_total_length,
                               load_books, make_books, total_length)
-from sorted_tale.sorts import bubble_sort, quicksort
+from sorted_tale.sorts import bubble_sort, merge_sort, quicksort
 
 
 class SortedTaleTest(unittest.TestCase):
@@ -24,3 +24,8 @@ class SortedTaleTest(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(bubble_sort([], by_title_ascending), 0)
         quicksort([], 0, -1, by_title_ascending)
+
+    def test_merge_sort_is_stable(self):
+        books = make_books(500)
+        self.assertEqual(merge_sort(books, by_total_length), sorted(books, key=total_length))
+        self.assertEqual(merge_sort([], by_total_length), [])

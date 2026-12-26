@@ -35,3 +35,22 @@ def quicksort(arr, start, end, comparison_function):
     arr[end], arr[less_than_pointer] = arr[less_than_pointer], arr[end]
     quicksort(arr, start, less_than_pointer - 1, comparison_function)
     quicksort(arr, less_than_pointer + 1, end, comparison_function)
+
+
+def merge_sort(arr, comparison_function):
+    """Return a new sorted list. Equal items keep their order."""
+    if len(arr) <= 1:
+        return arr[:]
+    middle = len(arr) // 2
+    left = merge_sort(arr[:middle], comparison_function)
+    right = merge_sort(arr[middle:], comparison_function)
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if comparison_function(left[i], right[j]):
+            result.append(right[j])
+            j += 1
+        else:
+            result.append(left[i])
+            i += 1
+    return result + left[i:] + right[j:]
