@@ -9,14 +9,15 @@ import random
 def bubble_sort(arr, comparison_function):
     """Sort in place and return the number of swaps."""
     swaps = 0
-    is_sorted = False
-    while not is_sorted:
-        is_sorted = True
-        for idx in range(len(arr) - 1):
+    end = len(arr) - 1
+    while end > 0:
+        last_swap = 0
+        for idx in range(end):
             if comparison_function(arr[idx], arr[idx + 1]):
                 arr[idx], arr[idx + 1] = arr[idx + 1], arr[idx]
                 swaps += 1
-                is_sorted = False
+                last_swap = idx
+        end = last_swap  # everything behind the last swap is already in order
     return swaps
 
 

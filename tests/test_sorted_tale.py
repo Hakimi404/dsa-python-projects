@@ -29,3 +29,15 @@ class SortedTaleTest(unittest.TestCase):
         books = make_books(500)
         self.assertEqual(merge_sort(books, by_total_length), sorted(books, key=total_length))
         self.assertEqual(merge_sort([], by_total_length), [])
+
+    def test_bubble_sort_skips_the_sorted_end(self):
+        calls = []
+
+        def after(a, b):
+            calls.append((a, b))
+            return a > b
+
+        numbers = [2, 1] + list(range(3, 101))
+        self.assertEqual(bubble_sort(numbers, after), 1)
+        self.assertEqual(numbers, list(range(1, 101)))
+        self.assertEqual(len(calls), 99)  # one round is enough
