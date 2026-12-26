@@ -13,7 +13,11 @@ class HashMap:
         self.array = [LinkedList() for _ in range(size)]
 
     def hash(self, key):
-        return sum(key.encode())
+        """The position of each letter counts, so "ab" and "ba" get different numbers."""
+        result = 0
+        for byte in key.encode():
+            result = (result * 31 + byte) % 2 ** 32
+        return result
 
     def compress(self, hash_code):
         return hash_code % self.array_size

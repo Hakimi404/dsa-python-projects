@@ -27,3 +27,8 @@ class BlossomTest(unittest.TestCase):
         self.assertEqual(len(table), 100)
         self.assertGreaterEqual(table.array_size, 100)
         self.assertEqual([table.retrieve(str(n)) for n in range(100)], list(range(100)))
+
+    def test_same_letters_in_another_order_do_not_collide(self):
+        table = HashMap(8)
+        words = ["abc", "acb", "bac", "bca", "cab", "cba"]
+        self.assertEqual(len({table.hash(word) for word in words}), 6)
