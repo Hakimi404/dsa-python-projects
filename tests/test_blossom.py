@@ -1,6 +1,6 @@
 import unittest
 
-from blossom.app import build_map
+from blossom.app import build_map, look_up
 from blossom.flowers import FLOWERS
 from blossom.hash_map import HashMap
 
@@ -32,3 +32,8 @@ class BlossomTest(unittest.TestCase):
         table = HashMap(8)
         words = ["abc", "acb", "bac", "bca", "cab", "cba"]
         self.assertEqual(len({table.hash(word) for word in words}), 6)
+
+    def test_typing_mistakes_get_a_suggestion(self):
+        self.assertEqual(look_up("iris"), "wisdom")
+        self.assertEqual(look_up("lavendar"), "not in the list, did you mean lavender?")
+        self.assertEqual(look_up("cactus"), "not in the list")
