@@ -1,11 +1,11 @@
-"""Sort a bookshelf in different orders and compare two algorithms."""
+"""Sort a bookshelf in different orders and compare three algorithms."""
 
 import csv
 import random
 import time
 from pathlib import Path
 
-from sorted_tale.sorts import bubble_sort, quicksort
+from sorted_tale.sorts import bubble_sort, merge_sort, quicksort
 
 
 def load_books(path=Path(__file__).with_name("books.csv")):
@@ -56,14 +56,16 @@ def main():
     for book in by_author:
         print("  " + book["author"])
 
-    long_shelf = make_books(2000)
-    copy = long_shelf.copy()
-    start = time.perf_counter()
-    bubble_sort(copy, by_total_length)
-    middle = time.perf_counter()
-    quicksort(long_shelf, 0, len(long_shelf) - 1, by_total_length)
-    end = time.perf_counter()
-    print("2000 books: bubble sort {0:.3f} s, quicksort {1:.3f} s".format(middle - start, end - middle))
+    print("Time for 2000 books:")
+    for name, sort in [
+        ("bubble sort", lambda books: bubble_sort(books, by_total_length)),
+        ("quicksort", lambda books: quicksort(books, 0, len(books) - 1, by_total_length)),
+        ("merge sort", lambda books: merge_sort(books, by_total_length)),
+    ]:
+        books = make_books(2000)
+        start = time.perf_counter()
+        sort(books)
+        print("  {0}: {1:.3f} s".format(name, time.perf_counter() - start))
 
 
 if __name__ == "__main__":
