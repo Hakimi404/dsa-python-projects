@@ -1,6 +1,7 @@
 import unittest
 
 from skyroute.app import describe, get_route
+from skyroute.metro import LINES, NAMES, trains
 
 
 class SkyRouteTest(unittest.TestCase):
@@ -19,5 +20,13 @@ class SkyRouteTest(unittest.TestCase):
 
     def test_describe(self):
         self.assertIn("no ride needed", describe(["Burrard"]))
-        self.assertTrue(describe(["Burrard", "Granville"]).startswith("1 stop:"))
-        self.assertTrue(describe(["Waterfront", "Burrard", "Granville"]).startswith("2 stops:"))
+        self.assertTrue(describe(["Burrard", "Granville"]).startswith("1 stop, 0 changes:"))
+        self.assertTrue(describe(["Waterfront", "Burrard", "Granville"]).startswith("2 stops, 0 changes:"))
+
+    def test_where_to_change_trains(self):
+        self.assertEqual(trains(["Burrard", "Waterfront", "Vancouver City Centre"]),
+                         {"Burrard": "Expo Line", "Waterfront": "Canada Line"})
+        self.assertEqual(trains(["Lougheed Town Centre", "Production Way-University", "Lake City Way"]),
+                         {"Lougheed Town Centre": "Millennium Line"})
+        self.assertIn("Waterfront  -> Canada Line", describe(["Burrard", "Waterfront", "Vancouver City Centre"]))
+        self.assertEqual(len(LINES), len(NAMES))

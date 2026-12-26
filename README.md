@@ -17,7 +17,7 @@ Towers of Hanoi can print the shortest solution:
 python -m towers_of_hanoi.game --solve 3
 ```
 
-SkyRoute can also handle closed stations:
+SkyRoute shows where to change trains. It can also handle closed stations:
 
 ```
 python -m skyroute.app --closed "Stadium-Chinatown" "Olympic Village"

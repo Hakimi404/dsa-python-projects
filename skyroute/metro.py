@@ -19,6 +19,10 @@ LINES = [
     ["Bridgeport", "Templeton", "Sea Island Centre", "YVR-Airport"],
 ]
 
+# The name of each list above. The Expo Line has two branches.
+NAMES = ["Expo Line", "Expo Line (Production Way branch)", "Millennium Line", "Canada Line",
+         "Canada Line (airport branch)"]
+
 LANDMARKS = {
     "Canada Place": {"Burrard", "Waterfront"},
     "Vancouver Lookout": {"Waterfront"},
@@ -43,3 +47,16 @@ def build_graph(lines=LINES):
             graph.setdefault(a, set()).add(b)
             graph.setdefault(b, set()).add(a)
     return graph
+
+
+def trains(route):
+    """Return {station: line} for every station where you get on a train."""
+    result, start, possible = {}, None, set()
+    for a, b in zip(route, route[1:]):
+        here = {i for i, line in enumerate(LINES) if (a, b) in zip(line, line[1:]) or (b, a) in zip(line, line[1:])}
+        if possible & here:
+            possible &= here  # stay on the train as long as one line covers all stops
+        else:
+            start, possible = a, here
+        result[start] = NAMES[min(possible)]
+    return result

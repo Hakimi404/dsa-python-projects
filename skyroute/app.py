@@ -8,7 +8,7 @@ import argparse
 from string import ascii_lowercase
 
 from skyroute.graph_search import bfs, dfs
-from skyroute.metro import LANDMARKS, build_graph
+from skyroute.metro import LANDMARKS, build_graph, trains
 
 CHOICES = dict(zip(ascii_lowercase, LANDMARKS))
 
@@ -36,7 +36,11 @@ def describe(route):
     stops = len(route) - 1
     if stops == 0:
         return "Both are next to {0}, no ride needed.".format(route[0])
-    return "{0} {1}:\n  {2}".format(stops, "stop" if stops == 1 else "stops", "\n  ".join(route))
+    boarding = trains(route)
+    lines = ["{0}  -> {1}".format(station, boarding[station]) if station in boarding else station for station in route]
+    return "{0} {1}, {2} {3}:\n  {4}".format(
+        stops, "stop" if stops == 1 else "stops", len(boarding) - 1,
+        "change" if len(boarding) == 2 else "changes", "\n  ".join(lines))
 
 
 def ask_landmark(question):
