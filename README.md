@@ -11,6 +11,12 @@ Six small terminal programs, each built around one data structure or algorithm. 
 | [SkyRoute](skyroute), routes in the Vancouver metro | Graphs, BFS and DFS | `python -m skyroute.app` |
 | [Traveling Salesperson](traveling_salesperson) | Greedy algorithm and brute force | `python -m traveling_salesperson.tsp` |
 
+Towers of Hanoi can print the shortest solution:
+
+```
+python -m towers_of_hanoi.game --solve 3
+```
+
 SkyRoute can also handle closed stations:
 
 ```
@@ -30,5 +36,5 @@ python -m unittest discover -s tests -t .
 ## Good to know
 
 - Bubble sort needs few swaps when a list is almost sorted, but is much slower than quicksort on a long list. `sorted_tale.shop` times all three sorts on 2,000 books.
-- The greedy tour is fast but not always the shortest. One of the tests shows a graph where it costs 13 and the best tour costs 6.
+- The greedy tour is fast but not always the shortest. One of the tests shows a graph where it costs 13 and the best tour costs 6. The 2-opt step (`improve_tour`) repairs that one.
 - The metro map is simplified and may not match the current network.

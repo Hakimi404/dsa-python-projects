@@ -1,7 +1,7 @@
 import unittest
 
 from traveling_salesperson.graph import Graph
-from traveling_salesperson.tsp import best_tour, build_tsp_graph, greedy_tour, tour_cost
+from traveling_salesperson.tsp import best_tour, build_tsp_graph, greedy_tour, improve_tour, tour_cost
 
 
 class TspTest(unittest.TestCase):
@@ -20,3 +20,4 @@ class TspTest(unittest.TestCase):
             graph.add_edge(a, b, weight)
         self.assertEqual(tour_cost(graph, greedy_tour(graph, "a")), 13)
         self.assertEqual(tour_cost(graph, best_tour(graph, "a")), 6)
+        self.assertEqual(tour_cost(graph, improve_tour(graph, greedy_tour(graph, "a"))), 6)

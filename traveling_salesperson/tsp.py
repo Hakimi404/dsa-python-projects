@@ -32,6 +32,20 @@ def greedy_tour(graph, start):
     return tour + [start]
 
 
+def improve_tour(graph, tour):
+    """Reverse parts of the tour as long as that makes it shorter (2-opt)."""
+    improved = True
+    while improved:
+        improved = False
+        for i in range(1, len(tour) - 2):
+            for j in range(i + 1, len(tour) - 1):
+                candidate = tour[:i] + tour[i:j + 1][::-1] + tour[j + 1:]
+                if tour_cost(graph, candidate) < tour_cost(graph, tour):
+                    tour = candidate
+                    improved = True
+    return tour
+
+
 def best_tour(graph, start):
     """Try every order. Exact, but only usable for a few cities."""
     others = sorted(set(graph.graph_dict) - {start})
