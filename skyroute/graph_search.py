@@ -9,7 +9,7 @@ def bfs(graph, start, target):
     visited = {start}
     while queue:
         path = queue.popleft()
-        for neighbor in graph[path[-1]]:
+        for neighbor in sorted(graph[path[-1]]):  # a set has no fixed order, the route would change from run to run
             if neighbor in visited:
                 continue
             if neighbor == target:

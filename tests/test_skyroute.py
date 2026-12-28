@@ -1,3 +1,6 @@
+import os
+import subprocess
+import sys
 import unittest
 
 from skyroute.app import describe, get_route
@@ -11,6 +14,13 @@ class SkyRouteTest(unittest.TestCase):
 
     def test_same_station(self):
         self.assertEqual(len(get_route("Canada Place", "Stanley Park")), 1)
+
+    def test_same_question_same_route(self):
+        code = ("from skyroute.app import get_route; from skyroute.metro import LANDMARKS; "
+                "print([get_route(a, b) for a in LANDMARKS for b in LANDMARKS])")
+        answers = {subprocess.run([sys.executable, "-c", code], stdout=subprocess.PIPE, check=True,
+                                  env={**os.environ, "PYTHONHASHSEED": str(seed)}).stdout for seed in range(1, 6)}
+        self.assertEqual(len(answers), 1)
 
     def test_closed_stations(self):
         closed = ["Stadium-Chinatown", "Olympic Village"]

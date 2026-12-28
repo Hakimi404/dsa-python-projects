@@ -29,7 +29,8 @@ def get_route(start_point, end_point, closed=()):
         for end in LANDMARKS[end_point] - set(closed):
             if dfs(graph, start, end):
                 routes.append(bfs(graph, start, end))
-    return min(routes, key=len) if routes else None
+    # With the same number of stops, take the route with fewer changes. The names settle what is left.
+    return min(routes, key=lambda route: (len(route), len(trains(route)), route)) if routes else None
 
 
 def describe(route):
