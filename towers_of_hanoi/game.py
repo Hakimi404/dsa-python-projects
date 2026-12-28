@@ -44,7 +44,9 @@ def ask_stack(question, stacks):
     choices = {stack.name[0]: stack for stack in stacks}
     options = ", ".join("{0} = {1}".format(key, s.name) for key, s in choices.items())
     while True:
-        answer = input("{0} ({1}) ".format(question, options)).upper()
+        answer = input("{0} ({1}, Q = quit) ".format(question, options)).strip().upper()
+        if answer == "Q":
+            return None
         if answer in choices:
             return choices[answer]
 
@@ -62,7 +64,11 @@ def play():
         for stack in stacks:
             print(stack)
         source = ask_stack("Move from?", stacks)
-        target = ask_stack("Move to?", stacks)
+        # "is None", because an empty rod has the length 0 and would count as False
+        target = None if source is None else ask_stack("Move to?", stacks)
+        if target is None:
+            print("\nStopped after {0} moves.".format(moves))
+            return
         if move(source, target):
             moves += 1
         else:

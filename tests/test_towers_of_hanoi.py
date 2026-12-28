@@ -20,6 +20,12 @@ class HanoiTest(unittest.TestCase):
             play()
         self.assertIn("Done in 7 moves. The optimum is 7.", out.call_args[0][0])
 
+    def test_quit_in_the_middle(self):
+        for answers in (["3", "L", "R", "q"], ["3", "L", "R", "L", " Q "]):
+            with patch("builtins.input", side_effect=answers), patch("builtins.print") as out:
+                play()
+            self.assertIn("Stopped after 1 moves.", out.call_args[0][0])
+
     def test_solver_is_legal_and_optimal(self):
         for num_disks in range(1, 8):
             rods = {name: Stack(name) for name in "LMR"}
