@@ -53,6 +53,35 @@ def best_tour(graph, start):
     return min(tours, key=lambda tour: tour_cost(graph, tour))
 
 
+def best_tour_fast(graph, start):
+    """The same cost as best_tour, but it remembers partial tours (Held-Karp).
+
+    Which cities were visited matters, but not in which order. So for every group of cities and
+    every last city, only the cheapest way is kept. 13 cities take less than a second instead of hours.
+    """
+    others = sorted(set(graph.graph_dict) - {start})
+    if not others:
+        return [start, start]
+
+    def cost(a, b):
+        return graph.graph_dict[a].get_edge_weight(b)
+
+    # (visited cities, last city) -> (cost so far, way)
+    cheapest = {(frozenset([city]), city): (cost(start, city), (city,)) for city in others}
+    for _ in range(len(others) - 1):
+        longer = {}
+        for (visited, last), (so_far, way) in cheapest.items():
+            for city in others:
+                if city in visited:
+                    continue
+                key, new = (visited | {city}, city), (so_far + cost(last, city), way + (city,))
+                if key not in longer or new < longer[key]:
+                    longer[key] = new
+        cheapest = longer
+    _, way = min((so_far + cost(last, start), way) for (_, last), (so_far, way) in cheapest.items())
+    return [start, *way, start]
+
+
 if __name__ == "__main__":
     graph = build_tsp_graph()
     for city in graph.graph_dict:
