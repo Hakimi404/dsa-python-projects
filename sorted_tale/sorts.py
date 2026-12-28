@@ -22,20 +22,27 @@ def bubble_sort(arr, comparison_function):
 
 
 def quicksort(arr, start, end, comparison_function):
-    """Sort arr[start..end] in place with a random pivot."""
+    """Sort arr[start..end] in place with a random pivot.
+
+    Items equal to the pivot stay in the middle and are never touched again. Without that,
+    a long shelf of equally long titles went one level deeper per book and crashed.
+    """
     if start >= end:
         return
-    pivot_idx = random.randrange(start, end + 1)
-    pivot = arr[pivot_idx]
-    arr[end], arr[pivot_idx] = arr[pivot_idx], arr[end]
-    less_than_pointer = start
-    for i in range(start, end):
+    pivot = arr[random.randrange(start, end + 1)]
+    smaller, i, larger = start, start, end
+    while i <= larger:
         if comparison_function(pivot, arr[i]):
-            arr[i], arr[less_than_pointer] = arr[less_than_pointer], arr[i]
-            less_than_pointer += 1
-    arr[end], arr[less_than_pointer] = arr[less_than_pointer], arr[end]
-    quicksort(arr, start, less_than_pointer - 1, comparison_function)
-    quicksort(arr, less_than_pointer + 1, end, comparison_function)
+            arr[i], arr[smaller] = arr[smaller], arr[i]
+            smaller += 1
+            i += 1
+        elif comparison_function(arr[i], pivot):
+            arr[i], arr[larger] = arr[larger], arr[i]
+            larger -= 1
+        else:
+            i += 1
+    quicksort(arr, start, smaller - 1, comparison_function)
+    quicksort(arr, larger + 1, end, comparison_function)
 
 
 def merge_sort(arr, comparison_function):

@@ -21,6 +21,13 @@ class SortedTaleTest(unittest.TestCase):
         lengths = [total_length(book) for book in books]
         self.assertEqual(lengths, sorted(lengths))
 
+    def test_quicksort_with_many_equal_books(self):
+        same = [7] * 5000
+        quicksort(same, 0, len(same) - 1, lambda a, b: a > b)
+        few_values = [i % 3 for i in range(5000)]
+        quicksort(few_values, 0, len(few_values) - 1, lambda a, b: a > b)
+        self.assertEqual(few_values, sorted(few_values))
+
     def test_empty(self):
         self.assertEqual(bubble_sort([], by_title_ascending), 0)
         quicksort([], 0, -1, by_title_ascending)
