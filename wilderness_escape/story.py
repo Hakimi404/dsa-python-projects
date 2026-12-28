@@ -1,5 +1,10 @@
-"""A small choose-your-own-adventure story, stored as a tree."""
+"""A small choose-your-own-adventure story, stored as a tree.
 
+python -m wilderness_escape.story
+python -m wilderness_escape.story --spoilers    (lists every ending)
+"""
+
+import sys
 from wilderness_escape.tree import TreeNode
 
 
@@ -21,5 +26,16 @@ def build_story():
     return root
 
 
+def main():
+    if "--spoilers" in sys.argv[1:]:
+        for choices, ending in build_story().paths():
+            print("{0}\n  {1}\n".format(" > ".join(choices), ending))
+        return
+    while True:
+        build_story().traverse()
+        if input("\nTry another way? y/n ").strip().lower() != "y":
+            break
+
+
 if __name__ == "__main__":
-    build_story().traverse()
+    main()
