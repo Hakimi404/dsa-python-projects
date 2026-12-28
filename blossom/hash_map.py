@@ -36,6 +36,15 @@ class HashMap:
         if self.count > self.array_size:
             self._grow()
 
+    def remove(self, key):
+        """Delete a key. Returns False if it was not there."""
+        chain = self._chain(key)
+        for item in chain:
+            if item[0] == key:
+                self.count -= 1
+                return chain.remove(item)
+        return False
+
     def _grow(self):
         items = [item for chain in self.array for item in chain]
         self.array_size *= 2

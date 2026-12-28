@@ -28,6 +28,18 @@ class BlossomTest(unittest.TestCase):
         self.assertGreaterEqual(table.array_size, 100)
         self.assertEqual([table.retrieve(str(n)) for n in range(100)], list(range(100)))
 
+    def test_remove(self):
+        table = HashMap(1)
+        for key in "abc":
+            table._chain(key).insert([key, key.upper()])  # all three in one chain
+            table.count += 1
+        self.assertTrue(table.remove("b"))  # in the middle
+        self.assertEqual([table.retrieve(key) for key in "abc"], ["A", None, "C"])
+        self.assertTrue(table.remove("c"))  # at the start
+        self.assertFalse(table.remove("c"))
+        self.assertTrue(table.remove("a"))  # the last one
+        self.assertEqual((len(table), list(table.array[0])), (0, []))
+
     def test_same_letters_in_another_order_do_not_collide(self):
         table = HashMap(8)
         words = ["abc", "acb", "bac", "bca", "cab", "cba"]
